@@ -111,9 +111,9 @@ $ wc -c spiflash_out.bin
 
 
 ## Binary Visualization (--graph)
-Blue regions represent data obtained from reads <br>
-Red regions represent data obtained from writes <br>
-Black regions represent empty areas or unknown data <br> <br>
+* Blue regions represent data obtained from reads <br>
+* Red regions represent data obtained from writes <br>
+* Black regions represent empty areas or unknown data <br> <br>
 [[images/binaryvis1.png]]
 Zoomed in closer to write bytes:
 [[images/binaryvis2.png]]
