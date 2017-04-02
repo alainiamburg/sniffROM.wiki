@@ -1,5 +1,3 @@
-## Export SPI data file in .csv from Saleae Logic Analyzer
-
 ## Summary (--summary)
 
 1) Spansion S25FL116K
