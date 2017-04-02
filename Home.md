@@ -3,7 +3,7 @@
 
 
 ## What does sniffROM do? [](#whatdoes)
-Go to [Usage Examples](https://github.com/alainiamburg/sniffROM/wiki/Usage-Examples)
+Go to [Getting Started](https://github.com/alainiamburg/sniffROM/wiki/Getting-Started)
 
 ## What problem does sniffROM solve? [](#whatsolve)
 
