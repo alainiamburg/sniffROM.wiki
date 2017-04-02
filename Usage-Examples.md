@@ -1,3 +1,7 @@
+## Verbose (-vv)
+[[/images/verbose1.png]]
+
+
 ## Summary (--summary)
 
 1) Spansion S25FL116K
@@ -102,5 +106,12 @@ Device ID: 0x16
 $ wc -c spiflash_out.bin
  8346616 spiflash_out.bin
 ```
-## Verbose (-vv)
+
+
 ## Binary Visualization (--graph)
+Blue regions represent data obtained from reads <br>
+Red regions represent data obtained from writes <br>
+Black regions represent empty areas or unknown data <br> <br>
+[[images/binaryvis1.png]]
+Zoomed in closer to write bytes:
+[[images/binaryvis2.png]]
