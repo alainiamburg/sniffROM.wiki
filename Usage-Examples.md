@@ -6,7 +6,7 @@ These examples are taken from various devices. In each case, the output is the r
 
 ## Summary (--summary)
 
-1) Spansion S25FL116K
+### Spansion S25FL116K
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary spansion_spiflash_onboot.csv
 Finished parsing input file
@@ -32,7 +32,7 @@ $ wc -c spiflash_out.bin
  664784 spiflash_out.bin
 ```
 
-2) Winbond W25Q128FV
+### Winbond W25Q128FV
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary winbond_spiflash_onboot.csv 
 Finished parsing input file
@@ -60,7 +60,7 @@ Device ID: 0x40 0x18
 $ wc -c spiflash_out.bin 
  16777216 spiflash_out.bin
 ```
-3) Winbond W25Q64FW (Linksys E800)
+### Winbond W25Q64FW (Linksys E800)
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary winbond2_spiflash_onboot.csv
 Finished parsing input file
@@ -84,7 +84,7 @@ Device ID: 0x16
 $ wc -c spiflash_out.bin 
  8323248 spiflash_out.bin
 ```
-4) Spansion S25FL064P (Netgear WNDR3400)
+### Spansion S25FL064P (Netgear WNDR3400)
 ```
 $ python sniffROM.py -o spiflash_out.bin spansion2_spiflash_onboot.csv --summary 
 Finished parsing input file
