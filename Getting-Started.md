@@ -1,7 +1,10 @@
-## Capture SPI bus traffic with Saleae Logic Analyzer
+## Capture SPI or I²C bus traffic with Saleae Logic Analyzer
 See here: https://www.optiv.com/blog/demystifying-hardware-security-part-ii <br>
 
-## Export SPI data file in .csv format
+[[images/spi1.png]]
+
+
+## Export SPI or I²C data file in .csv format
 [[images/saleae1.png]]
 
 ## Process data with sniffROM

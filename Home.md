@@ -1,7 +1,7 @@
 ## What is sniffROM? [](#whatis)
 A tool for passive data capture and reconnaissance of flash chips. It is used in conjunction with a Saleae logic analyzer to reconstruct flash memory contents and extract contextual information about device operations.
 
-Currently it supports SPI flash chips, which are commonly found in embedded devices. These chips generally store bootloaders, operating systems, filesystems, configuration data, cryptographic secrets, etc. 
+It supports SPI and I²C flash chips which are commonly found in embedded devices. These chips generally store firmware, configuration data, cryptographic secrets, etc. 
 
 
 ## What does sniffROM do? [](#whatdoes)
