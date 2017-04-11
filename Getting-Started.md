@@ -5,7 +5,10 @@ See here: https://www.optiv.com/blog/demystifying-hardware-security-part-ii <br>
 
 
 ## Export SPI or I²C data file in .csv format
+### SPI
 [[images/saleae1.png]]
+### I²C
+[[images/saleae2.png]]
 
 ## Process data with sniffROM
 Go to [Usage Examples](https://github.com/alainiamburg/sniffROM/wiki/Usage-Examples)
