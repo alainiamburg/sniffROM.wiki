@@ -5,9 +5,9 @@ See here: https://www.optiv.com/blog/demystifying-hardware-security-part-ii <br>
 
 
 ## Export SPI or I²C data file in .csv format
-### SPI
+### SPI (4-wire)
 [[images/saleae1.png]]
-### I²C
+### I²C (2-wire)
 [[images/saleae2.png]]
 
 ## Process data with sniffROM
