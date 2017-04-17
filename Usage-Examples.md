@@ -1,14 +1,15 @@
-These examples are taken from various devices. In each case, the output is the result of SPI bus captures taken during the first 30 seconds of the device boot process.
+These examples are taken from various devices. In each case, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
 
 ## Verbose (-vv)
 [[/images/verbose1.png]]
 
 
 ## Summary (--summary)
-
-### Spansion S25FL116K
+### SPI
+#### Spansion S25FL116K
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary spansion_spiflash_onboot.csv
+Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
@@ -32,9 +33,10 @@ $ wc -c spiflash_out.bin
  664784 spiflash_out.bin
 ```
 
-### Winbond W25Q128FV
+#### Winbond W25Q128FV
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary winbond_spiflash_onboot.csv 
+Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
@@ -60,9 +62,10 @@ Device ID: 0x40 0x18
 $ wc -c spiflash_out.bin 
  16777216 spiflash_out.bin
 ```
-### Winbond W25Q64FW (Linksys E800)
+#### Winbond W25Q64FW (Linksys E800)
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary winbond2_spiflash_onboot.csv
+Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
@@ -84,9 +87,10 @@ Device ID: 0x16
 $ wc -c spiflash_out.bin 
  8323248 spiflash_out.bin
 ```
-### Spansion S25FL064P (Netgear WNDR3400)
+#### Spansion S25FL064P (Netgear WNDR3400)
 ```
 $ python sniffROM.py -o spiflash_out.bin spansion2_spiflash_onboot.csv --summary 
+Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
@@ -108,7 +112,25 @@ Device ID: 0x16
 $ wc -c spiflash_out.bin
  8346616 spiflash_out.bin
 ```
+### I²C
+#### Fudan Microelectronics FM24C32A (2Wire 3600HGV DSL Modem)
+```
+$ python sniffROM.py -o i2cflash_out.bin --summary 3600hgv_i2c_onboot.csv 
+Parsing I2C data...
+Finished parsing input file
+Trimming pad bytes...
 
+Rebuilt image: 2220 bytes (saved to i2cflash_out.bin)
+Captured data: 2105 bytes (94.82%) (0 bytes from WRITE commands)
+
+Summary:
+
+I2C Read Address: 0xa1
+I2C Write Address: 0xa0
+
+$ wc -c i2cflash_out.bin 
+ 2220 i2cflash_out.bin
+```
 
 ## Binary Visualization (--graph)
 * Blue regions represent data obtained from reads <br>
