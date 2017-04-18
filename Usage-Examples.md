@@ -4,6 +4,15 @@ These examples are taken from various devices. In each case, the output is the r
 [[/images/verbose1.png]]
 
 
+## Binary Visualization (--graph)
+* Blue regions represent data obtained from reads <br>
+* Red regions represent data obtained from writes <br>
+* Black regions represent empty areas or unknown data <br> <br>
+[[images/binaryvis1.png]]
+Zoomed in closer to write bytes:
+[[images/binaryvis2.png]]
+
+
 ## Summary (--summary)
 ### SPI
 #### Spansion S25FL116K
@@ -131,11 +140,3 @@ I2C Write Address: 0xa0
 $ wc -c i2cflash_out.bin 
  2220 i2cflash_out.bin
 ```
-
-## Binary Visualization (--graph)
-* Blue regions represent data obtained from reads <br>
-* Red regions represent data obtained from writes <br>
-* Black regions represent empty areas or unknown data <br> <br>
-[[images/binaryvis1.png]]
-Zoomed in closer to write bytes:
-[[images/binaryvis2.png]]
