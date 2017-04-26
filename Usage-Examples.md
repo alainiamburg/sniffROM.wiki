@@ -103,8 +103,8 @@ Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
-Rebuilt image: 8346616 bytes (saved to spiflash_out.bin)
-Captured data: 936760 bytes (11.22%) (0 bytes from WRITE commands)
+Rebuilt image: 8388608 bytes (saved to spiflash_out.bin)
+Captured data: 3697311 bytes (44.08%) (0 bytes from WRITE commands)
 
 Summary:
 
@@ -113,13 +113,13 @@ Device ID: 0x16
 +---------+-----------+-----------------------------------------------------------+
 | Command | Instances | Description                                               |
 +---------+-----------+-----------------------------------------------------------+
-| 0x0b    |    244782 | Fast Read                                                 |
-| 0xab    |         3 | Release Power-Down / Device ID                            |
-| 0xb9    |         3 | Power Down                                                |
+| 0x0b    |   1432193 | Fast Read                                                 |
+| 0xab    |         5 | Release Power-Down / Device ID                            |
+| 0xb9    |         5 | Power Down                                                |
 +---------+-----------+-----------------------------------------------------------+
 
 $ wc -c spiflash_out.bin
- 8346616 spiflash_out.bin
+ 8388608 spiflash_out.bin
 ```
 ### I²C
 #### Fudan Microelectronics FM24C32A (2Wire 3600HGV DSL Modem)
