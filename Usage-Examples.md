@@ -4,7 +4,7 @@ These examples are taken from various devices. In each case, the output is the r
 [[/images/verbose1.png]]
 
 
-## Binary Visualization (--graph)
+## Flash Layout Visualization (--graph)
 * Blue regions represent data obtained from reads <br>
 * Red regions represent data obtained from writes <br>
 * Black regions represent empty areas or unknown data <br> <br>
