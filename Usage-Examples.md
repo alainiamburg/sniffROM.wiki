@@ -4,6 +4,15 @@ These examples are taken from various devices. In each case, the output is the r
 [[/images/verbose1.png]]
 
 
+## Flash Layout Visualization (--graph)
+* Blue regions represent data obtained from reads <br>
+* Red regions represent data obtained from writes <br>
+* Black regions represent empty areas or unknown data <br> <br>
+[[images/binaryvis1.png]]
+Zoomed in closer to write bytes:
+[[images/binaryvis2.png]]
+
+
 ## Summary (--summary)
 ### SPI
 #### Spansion S25FL116K
@@ -94,8 +103,8 @@ Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
-Rebuilt image: 8346616 bytes (saved to spiflash_out.bin)
-Captured data: 3707089 bytes (44.41%) (0 bytes from WRITE commands)
+Rebuilt image: 8388608 bytes (saved to spiflash_out.bin)
+Captured data: 3697311 bytes (44.08%) (0 bytes from WRITE commands)
 
 Summary:
 
@@ -110,7 +119,7 @@ Device ID: 0x16
 +---------+-----------+-----------------------------------------------------------+
 
 $ wc -c spiflash_out.bin
- 8346616 spiflash_out.bin
+ 8388608 spiflash_out.bin
 ```
 ### I²C
 #### Fudan Microelectronics FM24C32A (2Wire 3600HGV DSL Modem)
@@ -131,11 +140,3 @@ I2C Write Address: 0xa0
 $ wc -c i2cflash_out.bin 
  2220 i2cflash_out.bin
 ```
-
-## Binary Visualization (--graph)
-* Blue regions represent data obtained from reads <br>
-* Red regions represent data obtained from writes <br>
-* Black regions represent empty areas or unknown data <br> <br>
-[[images/binaryvis1.png]]
-Zoomed in closer to write bytes:
-[[images/binaryvis2.png]]
