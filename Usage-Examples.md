@@ -2,7 +2,7 @@ These examples are taken from various devices. In each case, the output is the r
 
 ## Verbose (-vv)
 [[/images/verbose1.png]]
-
+[[/images/verbose2.png]]
 
 ## Flash Layout Visualization (--graph)
 * Blue regions represent data obtained from reads <br>
