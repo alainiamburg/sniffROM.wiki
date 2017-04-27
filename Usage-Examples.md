@@ -1,6 +1,7 @@
 These examples are taken from various devices. In each case, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
 
 ## Verbose (-vv)
+### SPI
 [[/images/verbose1.png]]
 [[/images/verbose2.png]]
 
