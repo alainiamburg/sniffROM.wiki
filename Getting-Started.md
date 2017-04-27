@@ -2,7 +2,7 @@
 See here: https://www.optiv.com/blog/demystifying-hardware-security-part-ii <br>
 
 ### SPI
-<img src="https://github.com/alainiamburg/sniffROM/wiki/images/spi1.jpeg" width="480">
+[[images/spi1.jpeg]]
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/spi3.png" width="380">
 
 ## Export SPI or I²C data file in .csv format
