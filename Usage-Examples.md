@@ -122,7 +122,7 @@ $ wc -c spiflash_out.bin
  8388608 spiflash_out.bin
 ```
 ### I²C
-#### Fudan Microelectronics FM24C32A (2Wire 3600HGV DSL Modem)
+#### Fudan Microelectronics FM24C32A
 ```
 $ python sniffROM.py -o i2cflash_out.bin --summary 3600hgv_i2c_onboot.csv 
 Parsing I2C data...
