@@ -71,7 +71,7 @@ Device ID: 0x40 0x18
 $ wc -c spiflash_out.bin 
  16777216 spiflash_out.bin
 ```
-#### Winbond W25Q64FW (Linksys E800)
+#### Winbond W25Q64FW
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary winbond2_spiflash_onboot.csv
 Parsing SPI data...
@@ -96,7 +96,7 @@ Device ID: 0x16
 $ wc -c spiflash_out.bin 
  8323248 spiflash_out.bin
 ```
-#### Spansion S25FL064P (Netgear WNDR3400)
+#### Spansion S25FL064P
 ```
 $ python sniffROM.py -o spiflash_out.bin spansion2_spiflash_onboot.csv --summary 
 Parsing SPI data...
