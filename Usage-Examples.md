@@ -2,7 +2,7 @@ These examples are taken from various devices. In each case, the output is the r
 
 ## Verbose (-vv)
 [[/images/verbose1.png]]
-
+[[/images/verbose2.png]]
 
 ## Flash Layout Visualization (--graph)
 * Blue regions represent data obtained from reads <br>
@@ -71,7 +71,7 @@ Device ID: 0x40 0x18
 $ wc -c spiflash_out.bin 
  16777216 spiflash_out.bin
 ```
-#### Winbond W25Q64FW (Linksys E800)
+#### Winbond W25Q64FW
 ```
 $ python sniffROM.py -o spiflash_out.bin --summary winbond2_spiflash_onboot.csv
 Parsing SPI data...
@@ -96,7 +96,7 @@ Device ID: 0x16
 $ wc -c spiflash_out.bin 
  8323248 spiflash_out.bin
 ```
-#### Spansion S25FL064P (Netgear WNDR3400)
+#### Spansion S25FL064P
 ```
 $ python sniffROM.py -o spiflash_out.bin spansion2_spiflash_onboot.csv --summary 
 Parsing SPI data...
@@ -122,7 +122,7 @@ $ wc -c spiflash_out.bin
  8388608 spiflash_out.bin
 ```
 ### I²C
-#### Fudan Microelectronics FM24C32A (2Wire 3600HGV DSL Modem)
+#### Fudan Microelectronics FM24C32A
 ```
 $ python sniffROM.py -o i2cflash_out.bin --summary 3600hgv_i2c_onboot.csv 
 Parsing I2C data...
