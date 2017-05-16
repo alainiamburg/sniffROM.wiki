@@ -42,9 +42,6 @@ Summary:
 | 0x06    |        46 | Write Enable                                              |
 | 0x50    |         4 | Write Enable for Volatile Status Register                 |
 +---------+-----------+-----------------------------------------------------------+
-
-$ wc -c spiflash_out.bin 
- 664784 spiflash_out.bin
 ```
 
 #### Winbond W25Q128FV
@@ -72,9 +69,6 @@ Device ID: 0x40 0x18
 | 0x06    |         6 | Write Enable                                              |
 | 0x9f    |         2 | Read JEDEC ID                                             |
 +---------+-----------+-----------------------------------------------------------+
-
-$ wc -c spiflash_out.bin 
- 16777216 spiflash_out.bin
 ```
 #### Winbond W25Q64FW
 ```
@@ -97,9 +91,6 @@ Device ID: 0x16
 | 0xab    |         3 | Release Power-Down / Device ID                            |
 | 0xb9    |         3 | Power Down                                                |
 +---------+-----------+-----------------------------------------------------------+
-
-$ wc -c spiflash_out.bin 
- 8323248 spiflash_out.bin
 ```
 #### Spansion S25FL064P
 ```
@@ -122,9 +113,6 @@ Device ID: 0x16
 | 0xab    |         5 | Release Power-Down / Device ID                            |
 | 0xb9    |         5 | Power Down                                                |
 +---------+-----------+-----------------------------------------------------------+
-
-$ wc -c spiflash_out.bin
- 8388608 spiflash_out.bin
 ```
 ### I²C
 #### Fudan Microelectronics FM24C32A
@@ -141,7 +129,4 @@ Summary:
 
 I2C Read Address: 0xa1
 I2C Write Address: 0xa0
-
-$ wc -c i2cflash_out.bin 
- 2220 i2cflash_out.bin
 ```
