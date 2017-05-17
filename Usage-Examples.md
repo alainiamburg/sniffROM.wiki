@@ -1,4 +1,4 @@
-These examples are taken from various devices. In each case, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
+These examples are taken from various devices. In most cases, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
 
 # Verbose (-vv)
 ### SPI
