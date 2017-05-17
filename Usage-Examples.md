@@ -1,15 +1,17 @@
 These examples are taken from various devices. In each case, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
 
-## Verbose
+# Verbose (-vv)
 ### SPI
-#### -vv
 [[/images/verbose1.png]]
 [[/images/verbose2.png]]
-#### -vvv
+### I²C
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="620"><br>
+# Verbose (-vvv)
+### SPI
 [[/images/verbose3.png]]
 [[/images/verbose4.png]]
 
-## Flash Layout Visualization (--graph)
+# Flash Layout Visualization (--graph)
 * Blue regions represent data obtained from reads <br>
 * Red regions represent data obtained from writes <br>
 * Black regions represent empty areas or unknown data <br> <br>
@@ -18,7 +20,7 @@ Zoomed in closer to write bytes:
 [[images/binaryvis2.png]]
 
 
-## Summary (--summary)
+# Summary (--summary)
 ### SPI
 #### Spansion S25FL116K
 ```
