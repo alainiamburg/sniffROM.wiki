@@ -9,7 +9,7 @@ These examples are taken from various devices. In most cases, the output is the 
 # Verbose (-vvv)
 ### SPI
 [[/images/verbose3.png]]
-[[/images/verbose4.png]]
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
 
 # Flash Layout Visualization (--graph)
 * Blue regions represent data obtained from reads <br>
