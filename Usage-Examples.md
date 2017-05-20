@@ -5,7 +5,7 @@ These examples are taken from various devices. In most cases, the output is the 
 [[/images/verbose1.png]]
 [[/images/verbose2.png]]
 ### I²C
-<img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="620"><br>
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="630"><br>
 # Verbose (-vvv)
 ### SPI
 [[/images/verbose3.png]]
