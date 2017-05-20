@@ -16,7 +16,7 @@ Time [s],Packet ID,MOSI,MISO
 [[images/saleae2.png]]
 ```
 Time [s],Packet ID,Address,Data,Read/Write,ACK/NAK
-46.089097500000001,0,0xA0,0x00,Write,ACK
+46.08909750,0,0xA0,0x00,Write,ACK
 ```
 
 # Process data with sniffROM
