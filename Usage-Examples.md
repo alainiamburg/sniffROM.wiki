@@ -26,6 +26,7 @@ These examples are taken from various devices. In most cases, the output is the 
 2. Send Write Enable command for volatile status register
 3. Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
 4. Read Status Register 1 (prior write of 0x84 is verified)
+5. Read 12 bytes from flash @ 0x000000
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
 
