@@ -16,7 +16,7 @@ These examples are taken from various devices. In most cases, the output is the 
 [[/images/verbose2.png]]
 ### I²C
 1. Read 32 bytes from flash @ 0x0200
-2. Write 32 bytes from flash @ 0x0200
+2. Write 32 bytes to flash @ 0x0200
 3. Read 32 bytes from flash @ 0x0200
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
