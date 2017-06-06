@@ -2,13 +2,36 @@ These examples are taken from various devices. In most cases, the output is the 
 
 # Verbose (-vv)
 ### SPI
+1. Read 64 byte uImage header from flash @ 0x050000
+2. Read Status Register 1 (device not busy)
+3. Read LZMA'd Linux kernel from flash @ 0x050054
+
 [[/images/verbose1.png]]
+1. Check Status Register (WEL bit is not asserted)
+2. Send Write Enable command for flash memory
+3. Check Status Register for Write Enable Latch (WEL) bit
+4. Repeat #2-3 until WEL is asserted
+5. Write 78 bytes to flash @ 0xbda3a0
+
 [[/images/verbose2.png]]
 ### I²C
+1. Read 32 bytes from flash @ 0x0200
+2. Write 32 bytes from flash @ 0x0200
+3. Read 32 bytes from flash @ 0x0200
+
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
 # Verbose (-vvv)
 ### SPI
+1. Read Status Register 1 (no write protection enabled)
+2. Send Write Enable command for volatile status register
+3. Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
+4. Read Status Register 1 (prior write of 0x84 is verified)
+
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
+
+1. Read 4 bytes from flash @ 0x06b000
+2. Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged by -vvv)
+
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
 
 # Flash Layout Visualization (--graph)
