@@ -1,15 +1,41 @@
-These examples are taken from various devices. In each case, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
+These examples are taken from various devices. In most cases, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
 
-## Verbose
+# Verbose (-vv)
 ### SPI
-#### -vv
-[[/images/verbose1.png]]
-[[/images/verbose2.png]]
-#### -vvv
-[[/images/verbose3.png]]
-[[/images/verbose4.png]]
+1. Read 64 byte uImage header from flash @ 0x050000
+2. Read Status Register 1 (device not busy)
+3. Read LZMA'd Linux kernel from flash @ 0x050054
 
-## Flash Layout Visualization (--graph)
+[[/images/verbose1.png]]
+1. Check Status Register (WEL bit is not asserted)
+2. Send Write Enable command for flash memory
+3. Check Status Register for Write Enable Latch (WEL) bit
+4. Repeat #2-3 until WEL is asserted
+5. Write 78 bytes to flash @ 0xbda3a0
+
+[[/images/verbose2.png]]
+### I²C
+1. Read 32 bytes from flash @ 0x0200
+2. Write 32 bytes to flash @ 0x0200
+3. Read 32 bytes from flash @ 0x0200
+
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
+# Verbose (-vvv)
+### SPI
+1. Read Status Register 1 (no write protection enabled)
+2. Send Write Enable command for volatile status register
+3. Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
+4. Read Status Register 1 (prior write of 0x84 is verified)
+5. Read 12 bytes from flash @ 0x000000
+
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
+
+1. Read 4 bytes from flash @ 0x06b000
+2. Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged by -vvv)
+
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
+
+# Flash Layout Visualization (--graph)
 * Blue regions represent data obtained from reads <br>
 * Red regions represent data obtained from writes <br>
 * Black regions represent empty areas or unknown data <br> <br>
@@ -18,115 +44,119 @@ Zoomed in closer to write bytes:
 [[images/binaryvis2.png]]
 
 
-## Summary (--summary)
+# Summary (--summary)
 ### SPI
 #### Spansion S25FL116K
 ```
-$ python sniffROM.py -o spiflash_out.bin --summary spansion_spiflash_onboot.csv
+$ python sniffROM.py spansion_spiflash_onboot.csv -o spiflash_out.bin --summary
 Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
-Rebuilt image: 664784 bytes (saved to spiflash_out.bin)
-Captured data: 228847 bytes (34.42%) (46 bytes from WRITE commands)
+Rebuilt image: 794624 bytes (saved to spiflash_out.bin)
+Captured data: 228580 bytes (28.77%) (46 bytes from Write commands)
 
 Summary:
 
-+---------+-----------+-----------------------------------------------------------+
-| Command | Instances | Description                                               |
-+---------+-----------+-----------------------------------------------------------+
-| 0x01    |         4 | Write Status Register 1                                   |
-| 0x02    |        46 | Page Program                                              |
-| 0x03    |     59216 | Read Data                                                 |
-| 0x05    |        50 | Read Status Register 1                                    |
-| 0x06    |        46 | Write Enable                                              |
-| 0x50    |         4 | Write Enable for Volatile Status Register                 |
-+---------+-----------+-----------------------------------------------------------+
++------+-----------+-----------------------------------------------------------+
+| Cmd  | Instances | Description                                               |
++------+-----------+-----------------------------------------------------------+
+| 0x01 |         4 | Write Status Register 1                                   |
+| 0x02 |        46 | Page Program                                              |
+| 0x03 |     59216 | Read Data                                                 |
+| 0x05 |        50 | Read Status Register 1                                    |
+| 0x06 |        46 | Write Enable                                              |
+| 0x50 |         4 | Write Enable for Volatile Status Register                 |
++------+-----------+-----------------------------------------------------------+
 ```
 
 #### Winbond W25Q128FV
 ```
-$ python sniffROM.py -o spiflash_out.bin --summary winbond_spiflash_onboot.csv 
+$ python sniffROM.py winbond_spiflash_onboot.csv -o spiflash_out.bin --summary
 Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
 Rebuilt image: 16777216 bytes (saved to spiflash_out.bin)
-Captured data: 6988082 bytes (41.65%) (214 bytes from WRITE commands)
+Captured data: 6988082 bytes (41.65%) (214 bytes from Write commands)
 
 Summary:
 
-Manufacturer ID: 0xef
-Device ID: 0x40 0x18
+Mfr. ID: 0xEF
+Device ID: 0x4018
 
-+---------+-----------+-----------------------------------------------------------+
-| Command | Instances | Description                                               |
-+---------+-----------+-----------------------------------------------------------+
-| 0x02    |         3 | Page Program                                              |
-| 0x03    |      4190 | Read Data                                                 |
-| 0x04    |         3 | Write Disable                                             |
-| 0x05    |      4232 | Read Status Register 1                                    |
-| 0x06    |         6 | Write Enable                                              |
-| 0x9f    |         2 | Read JEDEC ID                                             |
-+---------+-----------+-----------------------------------------------------------+
++------+-----------+-----------------------------------------------------------+
+| Cmd  | Instances | Description                                               |
++------+-----------+-----------------------------------------------------------+
+| 0x02 |         3 | Page Program                                              |
+| 0x03 |      4190 | Read Data                                                 |
+| 0x04 |         3 | Write Disable                                             |
+| 0x05 |      4232 | Read Status Register 1                                    |
+| 0x06 |         6 | Write Enable                                              |
+| 0x9F |         2 | Read JEDEC ID                                             |
++------+-----------+-----------------------------------------------------------+
 ```
 #### Winbond W25Q64FW
 ```
-$ python sniffROM.py -o spiflash_out.bin --summary winbond2_spiflash_onboot.csv
+$ python sniffROM.py winbond2_spiflash_onboot.csv -o spiflash_out.bin --summary
 Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
 Rebuilt image: 8323248 bytes (saved to spiflash_out.bin)
-Captured data: 7164937 bytes (86.08%) (0 bytes from WRITE commands)
+Captured data: 7164937 bytes (86.08%) (0 bytes from Write commands)
 
 Summary:
 
 Device ID: 0x16
 
-+---------+-----------+-----------------------------------------------------------+
-| Command | Instances | Description                                               |
-+---------+-----------+-----------------------------------------------------------+
-| 0x0b    |    233844 | Fast Read                                                 |
-| 0xab    |         3 | Release Power-Down / Device ID                            |
-| 0xb9    |         3 | Power Down                                                |
-+---------+-----------+-----------------------------------------------------------+
++------+-----------+-----------------------------------------------------------+
+| Cmd  | Instances | Description                                               |
++------+-----------+-----------------------------------------------------------+
+| 0x0B |    233844 | Fast Read                                                 |
+| 0xAB |         3 | Release Power-Down / Device ID                            |
+| 0xB9 |         3 | Power Down                                                |
++------+-----------+-----------------------------------------------------------+
 ```
 #### Spansion S25FL064P
 ```
-$ python sniffROM.py -o spiflash_out.bin spansion2_spiflash_onboot.csv --summary 
+$ python sniffROM.py spansion2_spiflash_onboot.csv -o spiflash_out.bin --summary 
 Parsing SPI data...
 Finished parsing input file
 Trimming pad bytes...
 
 Rebuilt image: 8388608 bytes (saved to spiflash_out.bin)
-Captured data: 3697311 bytes (44.08%) (0 bytes from WRITE commands)
+Captured data: 3697311 bytes (44.08%) (0 bytes from Write commands)
 
 Summary:
 
 Device ID: 0x16
 
-+---------+-----------+-----------------------------------------------------------+
-| Command | Instances | Description                                               |
-+---------+-----------+-----------------------------------------------------------+
-| 0x0b    |   1432193 | Fast Read                                                 |
-| 0xab    |         5 | Release Power-Down / Device ID                            |
-| 0xb9    |         5 | Power Down                                                |
-+---------+-----------+-----------------------------------------------------------+
++------+-----------+-----------------------------------------------------------+
+| Cmd  | Instances | Description                                               |
++------+-----------+-----------------------------------------------------------+
+| 0x0B |   1432193 | Fast Read                                                 |
+| 0xAB |         5 | Release Power-Down / Device ID                            |
+| 0xB9 |         5 | Power Down                                                |
++------+-----------+-----------------------------------------------------------+
 ```
 ### I²C
 #### Fudan Microelectronics FM24C32A
 ```
-$ python sniffROM.py -o i2cflash_out.bin --summary 3600hgv_i2c_onboot.csv 
+$ python sniffROM.py i2cflash_onboot.csv -o i2cflash_out.bin --summary
 Parsing I2C data...
 Finished parsing input file
 Trimming pad bytes...
 
 Rebuilt image: 2220 bytes (saved to i2cflash_out.bin)
-Captured data: 2105 bytes (94.82%) (0 bytes from WRITE commands)
+Captured data: 2105 bytes (94.82%) (0 bytes from Write commands)
 
 Summary:
 
-I2C Read Address: 0xa1
-I2C Write Address: 0xa0
++------+-----------+-----------+
+| Addr | Instances | Operation |
++------+-----------+-----------+
+| 0xA1 |      1023 | Read      |
+| 0xA0 |         0 | Write     |
++------+-----------+-----------+
 ```
