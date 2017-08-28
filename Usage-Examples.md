@@ -4,7 +4,7 @@ These examples are taken from various devices. In most cases, the output is the 
 ### SPI
 1. Read 64 byte uImage header from flash @ 0x050000
 2. Read Status Register 1 (device not busy)
-3. Read LZMA'd Linux kernel from flash @ 0x050054
+3. Read LZMA'd Linux kernel from flash @ 0x050040
 
 [[/images/verbose1.png]]<br>
 <br>
