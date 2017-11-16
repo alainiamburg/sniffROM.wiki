@@ -39,7 +39,7 @@ Captured data: 6988082 bytes (41.65%) (214 bytes from Write commands)
 
 Summary:
 
-Mfr. ID: 0xEF
+Mfr. ID: 0xEF (Winbond)
 Device ID: 0x4018
 
 +------+-----------+-----------------------------------------------------------+
