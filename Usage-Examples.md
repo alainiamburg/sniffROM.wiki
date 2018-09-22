@@ -147,7 +147,7 @@ Zoomed in closer to write bytes:
 [[/images/verbose2.png]]
 ### I²C
 - Packet 656: Read 32 bytes from flash @ 0x0200
-- Packet 658: Write 32 bytes to flash @ 0x0200
+- Packet 658: Write 32 bytes to flash @ 0x0200 (byte at 0x0208 is changed)
 - Packet 663: Read 32 bytes from flash @ 0x0200
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
