@@ -130,25 +130,25 @@ Zoomed in closer to write bytes:
 
 # Verbose (-vv)
 ### SPI
-Packet 8: Read 64 byte uImage header from flash @ 0x050000
-Packet 9: Read Status Register 1 (device not busy)
-Packet 10: Read LZMA'd Linux kernel from flash @ 0x050040
+- Packet 8: Read 64 byte uImage header from flash @ 0x050000
+- Packet 9: Read Status Register 1 (device not busy)
+- Packet 10: Read LZMA'd Linux kernel from flash @ 0x050040
 
 [[/images/verbose1.png]]<br>
 <br>
 
-Packet 7706: Check Status Register (WEL bit is not asserted)
-Packet 7707: Send Write Enable command for flash memory
-Packet 7708: Check Status Register (WEL bit is asserted)
-Packet 7709: Send Write Enable command for flash memory
-Packet 7710: Check Status Register (WEL bit is asserted)
-Packet 7711: Write 78 bytes to flash @ 0xbda3a0
+- Packet 7706: Check Status Register (WEL bit is not asserted)
+- Packet 7707: Send Write Enable command for flash memory
+- Packet 7708: Check Status Register (WEL bit is asserted)
+- Packet 7709: Send Write Enable command for flash memory
+- Packet 7710: Check Status Register (WEL bit is asserted)
+- Packet 7711: Write 78 bytes to flash @ 0xbda3a0
 
 [[/images/verbose2.png]]
 ### I²C
-Packet 656: Read 32 bytes from flash @ 0x0200
-Packet 658: Write 32 bytes to flash @ 0x0200
-Packet 663: Read 32 bytes from flash @ 0x0200
+- Packet 656: Read 32 bytes from flash @ 0x0200
+- Packet 658: Write 32 bytes to flash @ 0x0200
+- Packet 663: Read 32 bytes from flash @ 0x0200
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
 <br>
@@ -163,17 +163,17 @@ Packet 0: Access data at 0x7a
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose_i2c.png" width="640"><br>
 # Verbose (-vvv)
 ### SPI
-Packet 2: Read Status Register 1 (no write protection enabled)
-Packet 3: Send Write Enable command for volatile status register
-Packet 4: Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
-Packet 5: Read Status Register 1 (prior write of 0x84 is verified)
-Packet 6: Read 12 bytes from flash @ 0x000000
+- Packet 2: Read Status Register 1 (no write protection enabled)
+- Packet 3: Send Write Enable command for volatile status register
+- Packet 4: Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
+- Packet 5: Read Status Register 1 (prior write of 0x84 is verified)
+- Packet 6: Read 12 bytes from flash @ 0x000000
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
 <br>
 
 
-Packet 18: Read 4 bytes from flash @ 0x06b000
-Packet 19: Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged by -vvv)
+- Packet 18: Read 4 bytes from flash @ 0x06b000
+- Packet 19: Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged by -vvv)
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
