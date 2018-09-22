@@ -1,4 +1,4 @@
-# Capture SPI/I²C traffic w/ Saleae Logic Analyzer
+# Capture SPI or I²C traffic w/ Saleae Logic Analyzer
 See here: https://www.optiv.com/blog/demystifying-hardware-security-part-ii <br>
 
 ### SPI
