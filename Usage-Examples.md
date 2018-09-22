@@ -137,7 +137,7 @@ Zoomed in closer to write bytes:
 [[/images/verbose1.png]]<br>
 <br>
 
-- Packet 222736: Read 16 bytes from flash @ 0x0f30
+- Packet 222736: Read 16 bytes from flash @ 0x00000f30
 - Packet 222737: Enter 4-byte address mode
 - Packet 222738: Read 512 bytes from flash @ 0x01ff0000
 
