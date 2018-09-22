@@ -174,6 +174,6 @@ Packet 0: Access data at 0x7a
 
 
 - Packet 18: Read 4 bytes from flash @ 0x06b000
-- Packet 19: Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged by -vvv)
+- Packet 19: Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged)
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
