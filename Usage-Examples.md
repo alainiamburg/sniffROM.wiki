@@ -1,48 +1,5 @@
 These examples are taken from various devices. In most cases, the output is the result of bus captures taken during the first 30 seconds of the device boot process.
 
-# Verbose (-vv)
-### SPI
-1. Read 64 byte uImage header from flash @ 0x050000
-2. Read Status Register 1 (device not busy)
-3. Read LZMA'd Linux kernel from flash @ 0x050054
-
-[[/images/verbose1.png]]
-1. Check Status Register (WEL bit is not asserted)
-2. Send Write Enable command for flash memory
-3. Check Status Register for Write Enable Latch (WEL) bit
-4. Repeat #2-3 until WEL is asserted
-5. Write 78 bytes to flash @ 0xbda3a0
-
-[[/images/verbose2.png]]
-### I²C
-1. Read 32 bytes from flash @ 0x0200
-2. Write 32 bytes to flash @ 0x0200
-3. Read 32 bytes from flash @ 0x0200
-
-<img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
-# Verbose (-vvv)
-### SPI
-1. Read Status Register 1 (no write protection enabled)
-2. Send Write Enable command for volatile status register
-3. Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
-4. Read Status Register 1 (prior write of 0x84 is verified)
-5. Read 12 bytes from flash @ 0x000000
-
-<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
-
-1. Read 4 bytes from flash @ 0x06b000
-2. Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged by -vvv)
-
-<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
-
-# Flash Layout Visualization (--graph)
-* Blue regions represent data obtained from reads <br>
-* Red regions represent data obtained from writes <br>
-* Black regions represent empty areas or unknown data <br> <br>
-[[images/binaryvis1.png]]
-Zoomed in closer to write bytes:
-[[images/binaryvis2.png]]
-
 
 # Summary (--summary)
 ### SPI
@@ -82,7 +39,7 @@ Captured data: 6988082 bytes (41.65%) (214 bytes from Write commands)
 
 Summary:
 
-Mfr. ID: 0xEF
+Mfr. ID: 0xEF (Winbond)
 Device ID: 0x4018
 
 +------+-----------+-----------------------------------------------------------+
@@ -160,3 +117,63 @@ Summary:
 | 0xA0 |         0 | Write     |
 +------+-----------+-----------+
 ```
+
+
+# Flash Layout Visualization (--graph)
+* Blue regions represent data obtained from reads <br>
+* Red regions represent data obtained from writes <br>
+* Black regions represent empty areas or unknown data <br> <br>
+[[images/binaryvis1.png]]
+Zoomed in closer to write bytes:
+[[images/binaryvis2.png]]
+
+
+# Verbose (-vv)
+### SPI
+- Packet 8: Read 64 byte uImage header from flash @ 0x050000
+- Packet 9: Read Status Register 1 (device not busy)
+- Packet 10: Read LZMA'd Linux kernel from flash @ 0x050040
+
+[[/images/verbose1.png]]<br>
+<br>
+
+- Packet 7706: Check Status Register (WEL bit is not asserted)
+- Packet 7707: Send Write Enable command for flash memory
+- Packet 7708: Check Status Register (WEL bit is asserted)
+- Packet 7709: Send Write Enable command for flash memory
+- Packet 7710: Check Status Register (WEL bit is asserted)
+- Packet 7711: Write 78 bytes to flash @ 0xbda3a0
+
+[[/images/verbose2.png]]
+### I²C
+- Packet 656: Read 32 bytes from flash @ 0x0200
+- Packet 658: Write 32 bytes to flash @ 0x0200 (byte at 0x0208 is changed)
+- Packet 663: Read 32 bytes from flash @ 0x0200
+
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
+<br>
+
+
+Packet 0: Access data at 0x7a
+- Read 11 bytes from flash @ 0x007a
+- Read 36 bytes from flash @ 0x0085
+- Read 14 bytes from flash @ 0x00a9
+- Read 400 bytes from flash @ 0x00b7
+
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose_i2c.png" width="640"><br>
+# Verbose (-vvv)
+### SPI
+- Packet 2: Read Status Register 1 (no write protection enabled)
+- Packet 3: Send Write Enable command for volatile status register
+- Packet 4: Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
+- Packet 5: Read Status Register 1 (prior write of 0x84 is verified)
+- Packet 6: Read 12 bytes from flash @ 0x000000
+
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
+<br>
+
+
+- Packet 18: Read 4 bytes from flash @ 0x06b000
+- Packet 19: Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged)
+
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
