@@ -139,7 +139,7 @@ Zoomed in closer to write bytes:
 
 - Packet 222736: Read 16 bytes from flash @ 0x00000f30
 - Packet 222737: Enter 4-byte address mode
-- Packet 222738: Read 512 bytes from flash @ 0x01ff0000
+- Packet 222738: Fast Read 512 bytes from flash @ 0x01ff0000
 
 [[/images/4byteaddrmode.png]]<br>
 <br>
