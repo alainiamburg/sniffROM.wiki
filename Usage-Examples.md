@@ -165,6 +165,7 @@ Packet 0: Access data at 0x7a
 - Read 36 bytes from flash @ 0x0085
 - Read 14 bytes from flash @ 0x00a9
 - Read 400 bytes from flash @ 0x00b7
+Can you identify a binary pattern/structure in the memory from these reads?
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose_i2c.png" width="640"><br>
 # Verbose (-vvv)
