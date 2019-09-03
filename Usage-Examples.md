@@ -120,18 +120,19 @@ Summary:
 
 
 # Flash Layout Visualization (--graph)
-* Blue regions represent data obtained from reads <br>
-* Red regions represent data obtained from writes <br>
-* Black regions represent empty areas or unknown data <br> <br>
+* Blue areas represent data obtained from reads <br>
+* Red areas represent data obtained from writes <br>
+
 [[images/binaryvis1.png]]
-Zoomed in closer to write bytes:
+
+Zoomed in to "write" bytes:
 [[images/binaryvis2.png]]
 
 
 # Verbose (-vv)
 ### SPI
 - Packet 8: Read 64 byte uImage header from flash @ 0x050000
-- Packet 9: Read Status Register 1 (device not busy)
+- Packet 9: Read Status Register 1
 - Packet 10: Read LZMA'd Linux kernel from flash @ 0x050040
 
 [[/images/verbose1.png]]<br>
@@ -143,17 +144,21 @@ Zoomed in closer to write bytes:
 
 [[/images/4byteaddrmode.png]]<br>
 <br>
-- Packet 7706: Check Status Register (WEL bit is not asserted)
-- Packet 7707: Send Write Enable command for flash memory
-- Packet 7708: Check Status Register (WEL bit is asserted)
-- Packet 7709: Send Write Enable command for flash memory
-- Packet 7710: Check Status Register (WEL bit is asserted)
+- Packet 7706: Read Status Register 1
+  - WEL bit is not asserted
+- Packet 7707: Write Enable
+- Packet 7708: Read Status Register 1
+  - WEL bit is asserted
+- Packet 7709: Write Enable
+- Packet 7710: Read Status Register 1
+  - WEL bit is (still) asserted
 - Packet 7711: Write 78 bytes to flash @ 0xbda3a0
 
 [[/images/verbose2.png]]
 ### I²C
 - Packet 656: Read 32 bytes from flash @ 0x0200
-- Packet 658: Write 32 bytes to flash @ 0x0200 (byte at 0x0208 is changed)
+- Packet 658: Write 32 bytes to flash @ 0x0200
+  - Byte at 0x0208 is modified
 - Packet 663: Read 32 bytes from flash @ 0x0200
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/i2c_verbose.png" width="640"><br>
@@ -167,13 +172,15 @@ Packet 0: Access data at 0x7a
 - Read 400 bytes from flash @ 0x00b7
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose_i2c.png" width="640"><br>
-Can you identify a binary pattern/structure in the memory from these reads?
+Do you see a pattern/structure in the memory from these reads?
 # Verbose (-vvv)
 ### SPI
-- Packet 2: Read Status Register 1 (no write protection enabled)
-- Packet 3: Send Write Enable command for volatile status register
-- Packet 4: Write 0x84 to Status Register 1 (enable hardware-controlled write protection for flash @  0x7E0000 - 0x7FFFFF)
-- Packet 5: Read Status Register 1 (prior write of 0x84 is verified)
+- Packet 2: Read Status Register 1
+  - No write protection enabled
+- Packet 3: Write Enable for Volatile Status Register
+- Packet 4: Write 0x84 to Status Register 1
+  - Enable hardware-controlled (WP pin) write protection for flash @  0x7E0000 - 0x7FFFFF)
+- Packet 5: Read Status Register 1
 - Packet 6: Read 12 bytes from flash @ 0x000000
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
@@ -181,6 +188,7 @@ Can you identify a binary pattern/structure in the memory from these reads?
 
 
 - Packet 18: Read 4 bytes from flash @ 0x06b000
-- Packet 19: Read 4 bytes from flash @ 0x06b000 (multiple reads to same address is flagged)
+- Packet 19: Read 4 bytes from flash @ 0x06b000
+  - Multiple reads to the same addresses are flagged (this can find TOCTOU bugs)
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
