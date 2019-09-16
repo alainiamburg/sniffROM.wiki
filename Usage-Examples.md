@@ -189,6 +189,6 @@ See a pattern/structure in memory from these reads?
 
 - Packet 18: Read 4 bytes from flash @ 0x06b000
 - Packet 19: Read 4 bytes from flash @ 0x06b000
-  - Multiple reads to the same addresses are flagged (TOCTOU bug?)
+  - Multiple reads to the same addresses are flagged (may expose TOCTOU bugs)
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
