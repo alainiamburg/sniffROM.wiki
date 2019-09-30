@@ -125,17 +125,17 @@ Summary:
 
 [[/images/4byteaddrmode.png]]<br>
 <br>
-- Packet 7706: Read Status Register 1
-  - WEL bit is not asserted
-- Packet 7707: Write Enable
-- Packet 7708: Read Status Register 1
-  - WEL bit is asserted
-- Packet 7709: Write Enable
-- Packet 7710: Read Status Register 1
-  - WEL bit is (still) asserted
-- Packet 7711: Write 78 bytes to flash @ 0xbda3a0
+- Packet 2: Read Status Register 1
+  - No write protection enabled
+- Packet 3: Write Enable for Volatile Status Register
+- Packet 4: Write 0x84 to Status Register 1
+  - Enable hardware-controlled (WP pin) write protection for flash @  0x7E0000 - 0x7FFFFF)
+- Packet 5: Read Status Register 1
+- Packet 6: Read 12 bytes from flash @ 0x000000
 
-[[/images/verbose2.png]]
+<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
+<br>
+
 ### I²C
 - Packet 656: Read 32 bytes from flash @ 0x0200
 - Packet 658: Write 32 bytes to flash @ 0x0200
@@ -156,20 +156,8 @@ Packet 0: Access data at 0x7a
 See a pattern/structure in memory from these reads?
 # Verbose (-vvv)
 ### SPI
-- Packet 2: Read Status Register 1
-  - No write protection enabled
-- Packet 3: Write Enable for Volatile Status Register
-- Packet 4: Write 0x84 to Status Register 1
-  - Enable hardware-controlled (WP pin) write protection for flash @  0x7E0000 - 0x7FFFFF)
-- Packet 5: Read Status Register 1
-- Packet 6: Read 12 bytes from flash @ 0x000000
-
-<img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose3.png" width="800"><br>
-<br>
-
-
 - Packet 18: Read 4 bytes from flash @ 0x06b000
 - Packet 19: Read 4 bytes from flash @ 0x06b000
-  - Multiple reads to the same addresses are flagged (may expose TOCTOU bugs)
+  - Multiple reads to the same addresses are flagged
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
