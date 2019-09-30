@@ -3,7 +3,7 @@ These examples are taken from various devices. In most cases, the output is the 
 
 # Summary (--summary)
 ### SPI
-#### Spansion S25FL116K
+#### Spansion S25FL116
 ```
 $ python sniffROM.py spansion_spiflash_onboot.csv -o spiflash_out.bin --summary
 Parsing SPI data...
@@ -26,8 +26,35 @@ Summary:
 | 0x50 |         4 | Write Enable for Volatile Status Register                 |
 +------+-----------+-----------------------------------------------------------+
 ```
+#### Winbond W25Q64
+```
+$  python sniffROM.py winbond.csv --summary 
+Parsing SPI data...
+Finished parsing input file
+Trimming pad bytes...
 
-#### Winbond W25Q128FV
+Rebuilt image: 8324096 bytes (saved to output.bin)
+Captured data: 4173191 bytes (50.13%) (17420 bytes from Write commands)
+
+Summary:
+
+Mfr. ID: 0xEF (Winbond)
+Device ID: 0x4017
+
++------+-----------+-----------------------------------------------------------+
+| Cmd  | Instances | Description                                               |
++------+-----------+-----------------------------------------------------------+
+| 0x01 |        69 | Write Status Register 1                                   |
+| 0x02 |        69 | Page Program                                              |
+| 0x03 |     27322 | Read Data                                                 |
+| 0x05 |     41641 | Read Status Register 1                                    |
+| 0x06 |       140 | Write Enable                                              |
+| 0x9F |         2 | Read JEDEC ID                                             |
+| 0xD8 |         1 | Block Erase (64/256KB)                                    |
++------+-----------+-----------------------------------------------------------+
+```
+
+#### Winbond W25Q128
 ```
 $ python sniffROM.py winbond_spiflash_onboot.csv -o spiflash_out.bin --summary
 Parsing SPI data...
@@ -53,50 +80,7 @@ Device ID: 0x4018
 | 0x9F |         2 | Read JEDEC ID                                             |
 +------+-----------+-----------------------------------------------------------+
 ```
-#### Winbond W25Q64FW
-```
-$ python sniffROM.py winbond2_spiflash_onboot.csv -o spiflash_out.bin --summary
-Parsing SPI data...
-Finished parsing input file
-Trimming pad bytes...
 
-Rebuilt image: 8323248 bytes (saved to spiflash_out.bin)
-Captured data: 7164937 bytes (86.08%) (0 bytes from Write commands)
-
-Summary:
-
-Device ID: 0x16
-
-+------+-----------+-----------------------------------------------------------+
-| Cmd  | Instances | Description                                               |
-+------+-----------+-----------------------------------------------------------+
-| 0x0B |    233844 | Fast Read                                                 |
-| 0xAB |         3 | Release Power-Down / Device ID                            |
-| 0xB9 |         3 | Power Down                                                |
-+------+-----------+-----------------------------------------------------------+
-```
-#### Spansion S25FL064P
-```
-$ python sniffROM.py spansion2_spiflash_onboot.csv -o spiflash_out.bin --summary 
-Parsing SPI data...
-Finished parsing input file
-Trimming pad bytes...
-
-Rebuilt image: 8388608 bytes (saved to spiflash_out.bin)
-Captured data: 3697311 bytes (44.08%) (0 bytes from Write commands)
-
-Summary:
-
-Device ID: 0x16
-
-+------+-----------+-----------------------------------------------------------+
-| Cmd  | Instances | Description                                               |
-+------+-----------+-----------------------------------------------------------+
-| 0x0B |   1432193 | Fast Read                                                 |
-| 0xAB |         5 | Release Power-Down / Device ID                            |
-| 0xB9 |         5 | Power Down                                                |
-+------+-----------+-----------------------------------------------------------+
-```
 ### I²C
 #### Fudan Microelectronics FM24C32A
 ```
@@ -119,9 +103,10 @@ Summary:
 ```
 
 
-# Flash Layout Visualization (--graph)
-* Blue areas represent data obtained from reads <br>
-* Red areas represent data obtained from writes <br>
+# Visual Data Map (--graph-data)
+* Blue areas: data reads <br>
+* Red areas: data writes <br>
+* Purple areas: data reads & data writes <br>
 
 [[images/binaryvis1.png]]
 
