@@ -156,6 +156,6 @@ See a pattern/structure in memory from these reads?
 ### SPI
 - Packet 18: Read 4 bytes from flash @ 0x06b000
 - Packet 19: Read 4 bytes from flash @ 0x06b000
-  - Multiple reads to the same addresses are flagged
+  - Multiple reads to the same addresses are flagged (TOCTOU?)
 
 <img src="https://github.com/alainiamburg/sniffROM/wiki/images/verbose4.png" width="600"><br>
