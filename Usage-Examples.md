@@ -7,8 +7,6 @@ These examples are taken from various devices. In most cases, the output is the 
 ```
 $ python sniffROM.py spansion_spiflash_onboot.csv -o spiflash_out.bin --summary
 Parsing SPI data...
-Finished parsing input file
-Trimming pad bytes...
 
 Rebuilt image: 794624 bytes (saved to spiflash_out.bin)
 Captured data: 228580 bytes (28.77%) (46 bytes from Write commands)
@@ -30,8 +28,6 @@ Summary:
 ```
 $  python sniffROM.py winbond.csv --summary 
 Parsing SPI data...
-Finished parsing input file
-Trimming pad bytes...
 
 Rebuilt image: 8324096 bytes (saved to output.bin)
 Captured data: 4173191 bytes (50.13%) (17420 bytes from Write commands)
@@ -58,8 +54,6 @@ Device ID: 0x4017
 ```
 $ python sniffROM.py winbond_spiflash_onboot.csv -o spiflash_out.bin --summary
 Parsing SPI data...
-Finished parsing input file
-Trimming pad bytes...
 
 Rebuilt image: 16777216 bytes (saved to spiflash_out.bin)
 Captured data: 6988082 bytes (41.65%) (214 bytes from Write commands)
@@ -86,8 +80,6 @@ Device ID: 0x4018
 ```
 $ python sniffROM.py i2cflash_onboot.csv -o i2cflash_out.bin --summary
 Parsing I2C data...
-Finished parsing input file
-Trimming pad bytes...
 
 Rebuilt image: 2220 bytes (saved to i2cflash_out.bin)
 Captured data: 2105 bytes (94.82%) (0 bytes from Write commands)
