@@ -103,15 +103,19 @@ Summary:
 ```
 
 
-# Visual Data Map (--graph-data)
+# Visual Data Map (--data-map)
 * Blue areas: data reads <br>
 * Red areas: data writes <br>
 * Purple areas: data reads & data writes <br>
 
-[[images/binaryvis1.png]]
+[[images/data_map.png]]
 
-Zoomed in to "write" bytes:
-[[images/binaryvis2.png]]
+
+# Timing Analysis (--timing-plot)
+* Blue dots: data reads <br>
+* Red dots: data writes <br>
+
+[[images/timing_plot.png]]
 
 
 # Verbose (-vv)
