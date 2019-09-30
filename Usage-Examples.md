@@ -96,17 +96,15 @@ Summary:
 
 
 # Visual Data Map (--data-map)
-* Blue areas: data reads <br>
-* Red areas: data writes <br>
-* Purple areas: data reads & data writes <br>
-
+* Blue areas: data read <br>
+* Red areas: data write <br>
+* Purple areas: data read & write <br>
 [[images/data_map.png]]
 
 
 # Timing Analysis (--timing-plot)
-* Blue dots: data reads <br>
-* Red dots: data writes <br>
-
+* Blue dots: data read <br>
+* Red dots: data write <br>
 [[images/timing_plot.png]]
 
 
