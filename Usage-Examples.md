@@ -24,31 +24,6 @@ Summary:
 | 0x50 |         4 | Write Enable for Volatile Status Register                 |
 +------+-----------+-----------------------------------------------------------+
 ```
-#### Winbond W25Q64
-```
-$  python sniffROM.py winbond.csv --summary 
-Parsing SPI data...
-
-Rebuilt image: 8324096 bytes (saved to output.bin)
-Captured data: 4173191 bytes (50.13%) (17420 bytes from Write commands)
-
-Summary:
-
-Mfr. ID: 0xEF (Winbond)
-Device ID: 0x4017
-
-+------+-----------+-----------------------------------------------------------+
-| Cmd  | Instances | Description                                               |
-+------+-----------+-----------------------------------------------------------+
-| 0x01 |        69 | Write Status Register 1                                   |
-| 0x02 |        69 | Page Program                                              |
-| 0x03 |     27322 | Read Data                                                 |
-| 0x05 |     41641 | Read Status Register 1                                    |
-| 0x06 |       140 | Write Enable                                              |
-| 0x9F |         2 | Read JEDEC ID                                             |
-| 0xD8 |         1 | Block Erase (64/256KB)                                    |
-+------+-----------+-----------------------------------------------------------+
-```
 
 #### Winbond W25Q128
 ```
