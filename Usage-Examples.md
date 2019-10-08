@@ -76,6 +76,8 @@ Summary:
 * Purple areas: data read & write <br>
 [[images/data_map.png]]
 
+[[images/data_map_2.png]]
+
 
 # Timing Analysis (--timing-plot)
 * Blue dots: data read <br>
