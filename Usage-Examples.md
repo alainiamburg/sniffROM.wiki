@@ -83,7 +83,7 @@ Summary:
 * Blue dots: data read <br>
 * Red dots: data write <br>
 [[images/timing_plot.png]]
-
+[[images/flash_timing_analysis.png]]
 
 # Verbose (-vv)
 ### SPI
